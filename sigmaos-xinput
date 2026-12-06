@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# sigmaos-xinput — X11 input device manager for SigmaOS.
+# Lists pointers/keyboards, shows properties, sets properties
+# (e.g. pointer speed, acceleration, button mapping).
+# Inspired by xinput(1), GNOME Settings Mouse/Keyboard, and Piper.
+#
+# Commands:
+#   sigmaos-xinput list               All input devices
+#   sigmaos-xinput props ID           Properties of device ID
+#   sigmaos-xinput set ID PROP VALUE  Set property
+#   sigmaos-xinput enable|disable ID Toggle device
+#   -h, --help                        Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 xinput/X11 missing.
+
+set -u
+PROG="sigmaos-xinput"
+XINPUT="${SIGMAOS_XINPUT:-xinput}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  list                  List all X input devices with IDs
+  props ID              Show properties of device ID
+  set ID PROP VALUE     Set a property (e.g. 'libinput Accel Speed' 0.5)
+  enable|disable ID     Toggle device
+  -h, --help            Show this help
+EOF
+}
+
+have_xinput() {
+    command -v "$XINPUT" >/dev/null 2>&1 || {
+        echo "$PROG: xinput not installed or no X11 session (Wayland uses libinput directly)" >&2; return 2; }
+}
+
+cmd_list() {
+    have_xinput || return 2
+    "$XINPUT" list --short 2>/dev/null || "$XINPUT" list 2>/dev/null
+}
+
+cmd_props() {
+    have_xinput || return 2
+    local id="${1:-}"
+    [[ -n "$id" ]] || { echo "Usage: $PROG props ID" >&2; return 1; }
+    "$XINPUT" list-props "$id" 2>/dev/null | grep -vE 'Can throttle|Drag|Device Enabled|Device Node|Device Product|Device Name'
+}
+
+cmd_set() {
+    have_xinput || return 2
+    local id="${1:-}" prop="${2:-}" val="${3:-}"
+    [[ -n "$id" && -n "$prop" && -n "$val" ]] || {
+        echo "Usage: $PROG set ID PROP VALUE" >&2; return 1; }
+    # prop may contain spaces — rejoin args 2..n-1
+    local np=$#; prop=""; val="${!np}"
+    for ((i=2;i<np;i++)); do prop+="${!i} "; done
+    prop="${prop% }"
+    "$XINPUT" set-prop "$id" "$prop" "$val" && echo "set: $prop = $val"
+}
+
+cmd_toggle() {
+ have_xinput || return 2
+    local verb="${1:-}" id="${2:-}"
+    [[ "$verb" == enable || "$verb" == disable ]] && [[ -n "$id" ]] || {
+        echo "Usage: $PROG enable|disable ID" >&2; return 1; }
+    "$XINPUT" "$verb" "$id" && echo "$verb: $id"
+}
+
+case "${1:-list}" in
+    list)              cmd_list ;;
+    props)             shift; cmd_props "$@" ;;
+    set)               shift; cmd_set "$@" ;;
+    enable|disable)    cmd_toggle "$@" ;;
+    -h|--help|help)    usage; exit 0 ;;
+    "")                cmd_list ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
