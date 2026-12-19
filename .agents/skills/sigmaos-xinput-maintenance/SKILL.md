@@ -1,6 +1,6 @@
 ---
 name: sigmaos-xinput-maintenance
-description: Maintain SigmaOS-xinput (sigmaos): X11 input device manager — list/props/set/enable.
+description: "Maintain SigmaOS-xinput (sigmaos): X11 input device manager — list/props/set/enable."
 ---
 
 # SigmaOS-xinput Maintenance & Parity Skill
