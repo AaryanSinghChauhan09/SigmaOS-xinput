@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-xinput
 - **Description:** X11 input device manager — list/props/set/enable.
-- **Implementation:** Shell tool(s): sigmaos-xinput
+- **Implementation:** shell tool(s): `sigmaos-xinput`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
