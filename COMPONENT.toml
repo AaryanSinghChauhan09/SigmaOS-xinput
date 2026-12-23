@@ -8,6 +8,7 @@ kind = "system_tool"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-xinput"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "X11 input device manager — list/props/set/enable."
 
