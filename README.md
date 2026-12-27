@@ -2,7 +2,7 @@
 
 - **Description:** X11 input device manager — list/props/set/enable.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-xinput`
 - **Tests:** `tests/` present
 - **Provides:** `desktop`
