@@ -1,0 +1,1 @@
+**SigmaOS-xinput** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-xinput) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-xinput/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
