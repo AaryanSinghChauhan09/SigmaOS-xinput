@@ -1,6 +1,7 @@
 ## SigmaOS-xinput
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-xinput — Development Plan
 - [xinput_Wiki](xinput_Wiki.md) — SigmaOS-xinput Component Wiki
 
 ## Fleet
